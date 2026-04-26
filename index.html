@@ -1,0 +1,2604 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page_title">Rastro Clínica — Salud & Bienestar</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,700;1,300;1,600&family=Mulish:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue: #2B8FD4;
+      --blue-light: #57AAE8;
+      --blue-pale: #EBF5FC;
+      --blue-xpale: #F4F9FE;
+      --teal: #0ABFBC;
+      --white: #FAFCFF;
+      --dark: #0F2137;
+      --mid: #2D4A6A;
+      --muted: #7A93AD;
+      --border: rgba(43, 143, 212, 0.12);
+      --font-display: 'Fraunces', serif;
+      --font-body: 'Mulish', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--dark);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 20px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s;
+    }
+
+    nav.scrolled {
+      background: rgba(250, 252, 255, 0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 56px;
+      box-shadow: 0 4px 32px rgba(43, 143, 212, 0.07);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: white;
+    }
+
+    .nav-logo-text {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo-text span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-outline-nav {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      color: var(--blue);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-outline-nav:hover {
+      border-color: var(--blue);
+      background: var(--blue-pale);
+    }
+
+    .btn-nav {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 100px;
+      background: var(--blue);
+      color: white;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav:hover {
+      background: var(--blue-light);
+      transform: translateY(-1px);
+    }
+
+    /* LANG SWITCHER */
+    .lang-switcher {
+      display: flex;
+      gap: 4px;
+      margin-right: 12px;
+      padding: 4px;
+      background: var(--blue-xpale);
+      border-radius: 100px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      padding: 6px 12px;
+      border-radius: 100px;
+      font-family: var(--font-body);
+    }
+
+    .lang-btn.active {
+      color: white;
+      background: var(--blue);
+      box-shadow: 0 2px 8px rgba(43, 143, 212, 0.2);
+    }
+
+    .lang-btn:hover:not(.active) {
+      color: var(--dark);
+      background: rgba(43, 143, 212, 0.05);
+    }
+
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      padding: 100px 56px 60px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--white) 0%, var(--blue-xpale) 100%);
+    }
+
+    /* Background blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    .blob-1 {
+      width: 500px;
+      height: 500px;
+      background: rgba(43, 143, 212, 0.07);
+      top: -150px;
+      right: -100px;
+      animation: blobFloat 12s ease-in-out infinite;
+    }
+
+    .blob-2 {
+      width: 300px;
+      height: 300px;
+      background: rgba(10, 191, 188, 0.06);
+      bottom: -80px;
+      left: 200px;
+      animation: blobFloat 15s ease-in-out infinite reverse;
+    }
+
+    @keyframes blobFloat {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1)
+      }
+
+      50% {
+        transform: translate(20px, -20px) scale(1.05)
+      }
+    }
+
+    /* Cross pattern */
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle, rgba(43, 143, 212, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 70% 70% at 80% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 16px;
+      margin-bottom: 28px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--blue);
+      box-shadow: 0 2px 12px rgba(43, 143, 212, 0.1);
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .5;
+        transform: scale(.8)
+      }
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--dark);
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero h1 strong {
+      font-weight: 700;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--blue);
+      font-weight: 300;
+    }
+
+    .hero-sub {
+      margin-top: 20px;
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 480px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-actions {
+      margin-top: 36px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 14px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(43, 143, 212, 0.25);
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(43, 143, 212, 0.35);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 14px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-family: var(--font-body);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue);
+      background: var(--blue-pale);
+    }
+
+    .hero-trust {
+      margin-top: 48px;
+      display: flex;
+      gap: 36px;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .trust-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: white;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 2px 8px rgba(43, 143, 212, 0.08);
+    }
+
+    .trust-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .trust-text strong {
+      display: block;
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .appointment-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 64px rgba(43, 143, 212, 0.12);
+      border: 1px solid var(--border);
+    }
+
+    .appt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .appt-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--dark);
+    }
+
+    .appt-badge {
+      background: rgba(10, 191, 188, 0.1);
+      color: var(--teal);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+    }
+
+    .appt-calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .cal-day-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+      padding: 4px 0;
+    }
+
+    .cal-day {
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-align: center;
+      padding: 7px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--mid);
+    }
+
+    .cal-day:hover {
+      background: var(--blue-pale);
+      color: var(--blue);
+    }
+
+    .cal-day.selected {
+      background: var(--blue);
+      color: white;
+    }
+
+    .cal-day.today {
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .cal-day.empty {
+      opacity: 0;
+    }
+
+    .appt-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .slot {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      color: var(--mid);
+      transition: all 0.2s;
+    }
+
+    .slot:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-pale);
+    }
+
+    .slot.selected {
+      background: var(--blue);
+      color: white;
+      border-color: var(--blue);
+    }
+
+    .slot.taken {
+      opacity: 0.35;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .appt-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--blue);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .appt-btn:hover {
+      background: var(--blue-light);
+    }
+
+    /* Floating cards */
+    .float-card {
+      position: absolute;
+      background: white;
+      border-radius: 12px;
+      padding: 12px 16px;
+      box-shadow: 0 8px 32px rgba(43, 143, 212, 0.12);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      animation: floatAnim 3s ease-in-out infinite;
+    }
+
+    @keyframes floatAnim {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-6px)
+      }
+    }
+
+    .float-card-1 {
+      top: -24px;
+      right: -16px;
+      animation-delay: 0s;
+    }
+
+    .float-card-2 {
+      bottom: -20px;
+      left: -20px;
+      animation-delay: 1.5s;
+    }
+
+    .float-card-name {
+      font-weight: 700;
+      color: var(--dark);
+      font-size: 0.8rem;
+    }
+
+    .float-card-sub {
+      color: var(--muted);
+      font-size: 0.7rem;
+      margin-top: 2px;
+    }
+
+    .float-card-icon {
+      font-size: 1.2rem;
+      margin-right: 8px;
+    }
+
+    /* MARQUEE */
+    .strip {
+      background: var(--blue);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+
+    .strip-track {
+      display: flex;
+      gap: 48px;
+      width: max-content;
+      animation: marquee 25s linear infinite;
+    }
+
+    .strip-item {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .strip-item::after {
+      content: '+';
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 96px 56px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-pale);
+      border-radius: 100px;
+      padding: 5px 14px;
+      margin-bottom: 16px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--dark);
+    }
+
+    .section-title strong {
+      font-weight: 700;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--blue);
+    }
+
+    /* ESPECIALIDADES */
+    .esp-grid {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .esp-card {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .esp-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+
+    .esp-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 48px rgba(43, 143, 212, 0.12);
+      border-color: rgba(43, 143, 212, 0.25);
+    }
+
+    .esp-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .esp-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--blue-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      transition: background 0.3s;
+    }
+
+    .esp-card:hover .esp-icon {
+      background: var(--blue);
+    }
+
+    .esp-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .esp-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .esp-tag {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-pale);
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    /* MEDICOS */
+    .medicos-section {
+      background: var(--blue-xpale);
+    }
+
+    .medicos-grid {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .medico-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .medico-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(43, 143, 212, 0.1);
+    }
+
+    .medico-avatar {
+      height: 160px;
+      background: linear-gradient(135deg, var(--blue-pale), var(--blue-xpale));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+    }
+
+    .medico-crm {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: white;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--blue);
+      border: 1px solid var(--border);
+    }
+
+    .medico-body {
+      padding: 20px;
+    }
+
+    .medico-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--dark);
+    }
+
+    .medico-specialty {
+      font-size: 0.78rem;
+      color: var(--blue);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .medico-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 10px;
+      font-weight: 300;
+    }
+
+    .medico-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .medico-avail {
+      font-size: 0.72rem;
+      color: var(--teal);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .medico-avail::before {
+      content: '●';
+      font-size: 0.5rem;
+    }
+
+    .medico-btn {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 100px;
+      background: var(--blue-pale);
+      color: var(--blue);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font-body);
+    }
+
+    .medico-btn:hover {
+      background: var(--blue);
+      color: white;
+    }
+
+    /* COMO FUNCIONA */
+    .steps-wrap {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .steps-wrap::after {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(12.5% + 14px);
+      right: calc(12.5% + 14px);
+      height: 1px;
+      background: var(--border);
+    }
+
+    .step-item {
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .step-bubble {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--blue);
+      font-size: 1.1rem;
+      box-shadow: 0 4px 16px rgba(43, 143, 212, 0.15);
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* CHAT SECTION */
+    .chat-section {
+      background: var(--blue-xpale);
+    }
+
+    .chat-layout {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .chat-features {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chat-feat {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: white;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    .chat-feat:hover {
+      border-color: rgba(43, 143, 212, 0.3);
+      box-shadow: 0 4px 16px rgba(43, 143, 212, 0.07);
+    }
+
+    .chat-feat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--blue-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .chat-feat-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--dark);
+    }
+
+    .chat-feat-desc {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+
+    /* Widget */
+    .chat-widget {
+      position: fixed;
+      bottom: 90px;
+      right: 28px;
+      width: 760px;
+      max-width: calc(100vw - 56px);
+      height: 520px;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 24px 64px rgba(15, 33, 55, 0.15);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(20px) scale(0.95);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .chat-widget.active {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .chat-head {
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .chat-close {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .chat-close:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .chat-head-av {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .chat-head-name {
+      font-weight: 700;
+      color: white;
+      font-size: 0.95rem;
+    }
+
+    .chat-head-status {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chat-head-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: #86efac;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #86efac;
+    }
+
+    .chat-body {
+      flex: 1;
+      height: auto;
+      overflow-y: auto;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: linear-gradient(to bottom, #fff, var(--blue-xpale));
+      scroll-behavior: smooth;
+    }
+
+    .chat-body::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .chat-body::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 10px;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      animation: msgIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes msgIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .msg.bot {
+      background: white;
+      color: var(--dark);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 4px 12px rgba(43, 143, 212, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .msg.user {
+      background: var(--blue);
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 12px rgba(43, 143, 212, 0.15);
+    }
+
+    .msg-t {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    .msg.user .msg-t {
+      color: rgba(255, 255, 255, 0.6);
+      text-align: right;
+    }
+
+    .chat-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 20px 16px;
+      background: var(--blue-xpale);
+    }
+
+    .copt {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: white;
+      cursor: pointer;
+      color: var(--blue);
+      transition: all 0.2s;
+      font-family: var(--font-body);
+      box-shadow: 0 2px 6px rgba(43, 143, 212, 0.05);
+    }
+
+    .copt:hover {
+      border-color: var(--blue);
+      background: var(--blue-pale);
+      transform: translateY(-1px);
+    }
+
+    .chat-input-row {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      background: white;
+    }
+
+    .cinput {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      font-family: var(--font-body);
+      outline: none;
+      transition: all 0.2s;
+      color: var(--dark);
+      background: var(--blue-xpale);
+    }
+
+    .cinput:focus {
+      border-color: var(--blue);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(43, 143, 212, 0.1);
+    }
+
+    .csend {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: none;
+      cursor: pointer;
+      color: white;
+      font-size: 1rem;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .csend:hover {
+      background: var(--blue-light);
+      transform: scale(1.08);
+      rotate: 10deg;
+    }
+
+
+    /* PLANOS */
+    .planos-grid {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .plano-card {
+      border-radius: 16px;
+      padding: 36px;
+      border: 1px solid var(--border);
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .plano-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .plano-card.featured {
+      background: var(--blue);
+      border-color: var(--blue);
+      box-shadow: 0 20px 48px rgba(43, 143, 212, 0.25);
+    }
+
+    .plano-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--teal);
+      color: white;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 100px;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .plano-name {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .plano-card.featured .plano-name {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .plano-price {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1;
+      margin: 12px 0;
+    }
+
+    .plano-card.featured .plano-price {
+      color: white;
+    }
+
+    .plano-price span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--muted);
+      font-family: var(--font-body);
+    }
+
+    .plano-card.featured .plano-price span {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .plano-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .plano-card.featured .plano-desc {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .plano-features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .plano-feat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--mid);
+    }
+
+    .plano-card.featured .plano-feat {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .plano-feat::before {
+      content: '✓';
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.75rem;
+    }
+
+    .plano-card.featured .plano-feat::before {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .plano-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .plano-btn-outline {
+      background: white;
+      color: var(--blue);
+      border: 1.5px solid var(--border) !important;
+    }
+
+    .plano-btn-outline:hover {
+      border-color: var(--blue) !important;
+      box-shadow: 0 4px 16px rgba(43, 143, 212, 0.15);
+    }
+
+    .plano-btn-white {
+      background: white;
+      color: var(--blue);
+    }
+
+    .plano-btn-white:hover {
+      background: var(--blue-pale);
+    }
+
+    /* CTA */
+    .cta-wrap {
+      margin: 0 56px 96px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      border-radius: 24px;
+      padding: 72px 64px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-wrap::before {
+      content: '';
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .cta-wrap::after {
+      content: '';
+      position: absolute;
+      right: 80px;
+      bottom: -60px;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 300;
+      color: white;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-title strong {
+      font-weight: 700;
+    }
+
+    .cta-sub {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 10px;
+      line-height: 1.7;
+    }
+
+    .cta-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--blue);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 14px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-white:hover {
+      background: var(--blue-pale);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost-white {
+      background: transparent;
+      color: rgba(255, 255, 255, 0.7);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 14px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .btn-ghost-white:hover {
+      border-color: rgba(255, 255, 255, 0.6);
+      color: white;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      padding: 56px 56px 28px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .footer-logo span {
+      color: var(--blue-light);
+    }
+
+    .footer-tagline {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.3);
+      line-height: 1.7;
+      margin-top: 10px;
+      max-width: 240px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    .made {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    .made span {
+      color: var(--blue-light);
+    }
+
+    /* Float button */
+    .float-appt {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 200;
+      background: var(--blue);
+      color: white;
+      border: none;
+      border-radius: 100px;
+      cursor: pointer;
+      padding: 14px 22px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 32px rgba(43, 143, 212, 0.3);
+      transition: all 0.3s;
+      animation: floatIn 0.5s 1s ease both;
+    }
+
+    .float-appt:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(43, 143, 212, 0.4);
+    }
+
+    .float-appt .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #86efac;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width:768px) {
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav-links,
+      .nav-actions .btn-outline-nav {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 90px 20px 50px;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      .section {
+        padding: 60px 20px;
+      }
+
+      .esp-grid,
+      .medicos-grid,
+      .planos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps-wrap {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+
+      .steps-wrap::after {
+        display: none;
+      }
+
+      .chat-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .cta-wrap {
+        grid-template-columns: 1fr;
+        margin: 0 20px 60px;
+        padding: 48px 28px;
+      }
+
+      .cta-btns {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+
+      footer {
+        padding: 40px 20px 24px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <button class="float-appt" onclick="toggleChat()" id="chat-trigger">
+    <span class="pulse-dot"></span> <span data-i18n="float_btn">Agendar consulta</span>
+  </button>
+
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">🏥</div>
+      <div class="nav-logo-text">Rastro <span>Clínica</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#especialidades" data-i18n="nav_esp">Especialidades</a></li>
+      <li><a href="#medicos" data-i18n="nav_med">Médicos</a></li>
+      <li><a href="#planos" data-i18n="nav_pla">Planos</a></li>
+      <li><a href="javascript:void(0)" onclick="openChat()" data-i18n="nav_age">Agendar</a></li>
+
+    </ul>
+    <div class="nav-actions">
+      <div class="lang-switcher">
+        <button onclick="setLanguage('pt')" id="btn-pt" class="lang-btn active">PT</button>
+        <button onclick="setLanguage('es')" id="btn-es" class="lang-btn">ES</button>
+      </div>
+      <a href="tel:+5511900000000" class="btn-outline-nav">📞 (11) 9000-0000</a>
+
+      <a href="javascript:void(0)" onclick="openChat()" class="btn-nav" data-i18n="nav_age">📅 Agendar</a>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="hero-pattern"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        <span data-i18n="hero_badge">Atendendo hoje</span>
+      </div>
+      <h1 data-i18n="hero_h1">Cuidado com<br /><strong>excelência</strong> para<br /><em>toda a família</em></h1>
+      <p class="hero-sub" data-i18n="hero_sub">
+        Clínica médica completa com especialistas em diversas áreas. Agende sua consulta em minutos pelo nosso assistente virtual.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="openChat()" data-i18n="hero_btn_age">📅 Agendar consulta</button>
+        <a href="#especialidades" class="btn-secondary" data-i18n="hero_btn_esp">Ver especialidades →</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item">
+          <div class="trust-icon">⭐</div>
+          <div class="trust-text" data-i18n="trust_eval"><strong>4.9/5</strong>2.400+ avaliações</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">👨‍⚕️</div>
+          <div class="trust-text" data-i18n="trust_med"><strong>18 médicos</strong>especializados</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">⚡</div>
+          <div class="trust-text" data-i18n="trust_min"><strong>Agendamento</strong>em minutos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div style="position:relative">
+        <div class="float-card float-card-1">
+          <div style="display:flex;align-items:center">
+            <span class="float-card-icon">✅</span>
+            <div>
+              <div class="float-card-name">Consulta confirmada!</div>
+              <div class="float-card-sub">Dr. Paulo · Amanhã 10h</div>
+            </div>
+          </div>
+        </div>
+        <div class="appointment-card">
+          <div class="appt-header">
+            <div class="appt-title" data-i18n="appt_card_title">📅 Agendar consulta</div>
+            <div class="appt-badge" data-i18n="appt_card_avail">DISPONÍVEL</div>
+          </div>
+          <div class="appt-calendar">
+            <div class="cal-day-label">D</div>
+            <div class="cal-day-label">S</div>
+            <div class="cal-day-label">T</div>
+            <div class="cal-day-label">Q</div>
+            <div class="cal-day-label">Q</div>
+            <div class="cal-day-label">S</div>
+            <div class="cal-day-label">S</div>
+            <div class="cal-day empty"></div>
+            <div class="cal-day empty"></div>
+            <div class="cal-day">1</div>
+            <div class="cal-day">2</div>
+            <div class="cal-day today">3</div>
+            <div class="cal-day">4</div>
+            <div class="cal-day">5</div>
+            <div class="cal-day">6</div>
+            <div class="cal-day">7</div>
+            <div class="cal-day">8</div>
+            <div class="cal-day">9</div>
+            <div class="cal-day selected">10</div>
+            <div class="cal-day">11</div>
+            <div class="cal-day">12</div>
+            <div class="cal-day">13</div>
+            <div class="cal-day">14</div>
+            <div class="cal-day">15</div>
+            <div class="cal-day">16</div>
+            <div class="cal-day">17</div>
+            <div class="cal-day">18</div>
+            <div class="cal-day">19</div>
+          </div>
+          <div class="appt-slots">
+            <div class="slot taken">08:00</div>
+            <div class="slot">09:00</div>
+            <div class="slot selected">10:00</div>
+            <div class="slot">11:00</div>
+            <div class="slot taken">14:00</div>
+            <div class="slot">15:00</div>
+            <div class="slot">16:00</div>
+          </div>
+          <button class="appt-btn" data-i18n="appt_card_btn" onclick="openChat()">Confirmar agendamento →</button>
+        </div>
+        <div class="float-card float-card-2">
+          <div style="display:flex;align-items:center">
+            <span class="float-card-icon">👨‍⚕️</span>
+            <div>
+              <div class="float-card-name">Dr. Marcos disponível</div>
+              <div class="float-card-sub">Clínico Geral · Hoje</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <div class="strip-track">
+      <span class="strip-item">Clínica Geral</span>
+      <span class="strip-item">Cardiologia</span>
+      <span class="strip-item">Pediatria</span>
+      <span class="strip-item">Ginecologia</span>
+      <span class="strip-item">Ortopedia</span>
+      <span class="strip-item">Dermatologia</span>
+      <span class="strip-item">Agendamento Online</span>
+      <span class="strip-item">Clínica Geral</span>
+      <span class="strip-item">Cardiologia</span>
+      <span class="strip-item">Pediatria</span>
+      <span class="strip-item">Ginecologia</span>
+      <span class="strip-item">Ortopedia</span>
+      <span class="strip-item">Dermatologia</span>
+      <span class="strip-item">Agendamento Online</span>
+    </div>
+  </div>
+
+  <!-- ESPECIALIDADES -->
+  <section class="section" id="especialidades">
+    <span class="section-eyebrow" data-i18n="esp_eyebrow">🩺 Especialidades</span>
+    <h2 class="section-title" data-i18n="esp_title">Cuidado completo para <strong>cada</strong><br /><em>necessidade</em></h2>
+
+    <div class="esp-grid">
+      <div class="esp-card reveal">
+        <div class="esp-icon">❤️</div>
+          <h3 class="esp-title" data-i18n="esp_cardio_t">Cardiologia</h3>
+          <p class="esp-desc" data-i18n="esp_cardio_d">Diagnóstico e tratamento de doenças cardiovasculares com equipamentos de última geração.</p>
+          <span class="esp-tag" data-i18n="esp_cardio_tag">Consulta + Exames</span>
+
+      </div>
+      <div class="esp-card reveal">
+        <div class="esp-icon">🧒</div>
+          <h3 class="esp-title" data-i18n="esp_ped_t">Pediatria</h3>
+          <p class="esp-desc" data-i18n="esp_ped_d">Cuidado especializado para bebês, crianças e adolescentes em todas as fases do desenvolvimento.</p>
+          <span class="esp-tag" data-i18n="esp_ped_tag">0 a 18 anos</span>
+
+      </div>
+      <div class="esp-card reveal">
+        <div class="esp-icon">🩻</div>
+          <h3 class="esp-title" data-i18n="esp_orto_t">Ortopedia</h3>
+          <p class="esp-desc" data-i18n="esp_orto_d">Tratamento de lesões, dores musculares, articulações e acompanhamento pós-cirúrgico.</p>
+          <span class="esp-tag" data-i18n="esp_orto_tag">Avaliação física</span>
+
+      </div>
+      <div class="esp-card reveal">
+        <div class="esp-icon">🌸</div>
+          <h3 class="esp-title" data-i18n="esp_gine_t">Ginecologia</h3>
+          <p class="esp-desc" data-i18n="esp_gine_d">Saúde da mulher em todas as fases — preventivo, pré-natal e acompanhamento especializado.</p>
+          <span class="esp-tag" data-i18n="esp_gine_tag">Preventivo + Natal</span>
+
+      </div>
+      <div class="esp-card reveal">
+        <div class="esp-icon">🧴</div>
+          <h3 class="esp-title" data-i18n="esp_derm_t">Dermatologia</h3>
+          <p class="esp-desc" data-i18n="esp_derm_d">Diagnóstico e tratamento de condições da pele, cabelo e unhas com tecnologia avançada.</p>
+          <span class="esp-tag" data-i18n="esp_derm_tag">Estética + Clínica</span>
+
+      </div>
+      <div class="esp-card reveal">
+        <div class="esp-icon">🩺</div>
+          <h3 class="esp-title" data-i18n="esp_clin_t">Clínica Geral</h3>
+          <p class="esp-desc" data-i18n="esp_clin_d">Atendimento primário completo, check-ups anuais e encaminhamentos para especialistas.</p>
+          <span class="esp-tag" data-i18n="esp_clin_tag">Check-up completo</span>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉDICOS -->
+  <section class="section medicos-section" id="medicos">
+    <div class="section-eyebrow reveal" data-i18n="med_eyebrow">👨‍⚕️ Nossa equipe</div>
+    <h2 class="section-title reveal" data-i18n="med_title">Profissionais <strong>dedicados</strong><br />ao seu <em>bem-estar</em></h2>
+    <div class="medicos-grid">
+      <div class="medico-card reveal">
+        <div class="medico-avatar">👨‍⚕️<div class="medico-crm">CRM 12345</div>
+        </div>
+        <div class="medico-body">
+          <div class="medico-name">Dr. Paulo Rastro</div>
+          <div class="medico-specialty">Cardiologista</div>
+          <p class="medico-desc">15 anos de experiência em cardiologia clínica e preventiva. Especialização pela USP.
+          </p>
+        </div>
+        <div class="medico-footer">
+          <div class="medico-avail" data-i18n="med_avail_today">Disponível hoje</div>
+          <button class="medico-btn" onclick="openChat()" data-i18n="med_btn">Agendar</button>
+
+        </div>
+      </div>
+      <div class="medico-card reveal">
+        <div class="medico-avatar">👩‍⚕️<div class="medico-crm">CRM 23456</div>
+        </div>
+        <div class="medico-body">
+          <div class="medico-name">Dra. Ana Rastro</div>
+          <div class="medico-specialty">Pediatra</div>
+          <p class="medico-desc">Especialista em desenvolvimento infantil e neonatologia. Referência em atendimento
+            humanizado.</p>
+        </div>
+        <div class="medico-footer">
+          <div class="medico-avail" data-i18n="med_avail_today">Disponível hoje</div>
+          <button class="medico-btn" onclick="openChat()" data-i18n="med_btn">Agendar</button>
+
+        </div>
+      </div>
+      <div class="medico-card reveal">
+        <div class="medico-avatar">👨‍⚕️<div class="medico-crm">CRM 34567</div>
+        </div>
+        <div class="medico-body">
+          <div class="medico-name">Dr. Marcos Rastro</div>
+          <div class="medico-specialty">Clínico Geral</div>
+          <p class="medico-desc">Atendimento integral e humanizado. Especialista em medicina de família e saúde
+            preventiva.</p>
+        </div>
+        <div class="medico-footer">
+          <div class="medico-avail" data-i18n="med_avail_tmr">Disponível amanhã</div>
+          <button class="medico-btn" onclick="openChat()" data-i18n="med_btn">Agendar</button>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="section">
+    <div class="section-eyebrow reveal" data-i18n="steps_eyebrow">⚡ Como funciona</div>
+    <h2 class="section-title reveal" data-i18n="steps_title">Agende em <strong>minutos</strong>,<br />cuide-se <em>hoje</em></h2>
+    <div class="steps-wrap">
+      <div class="step-item reveal">
+        <div class="step-bubble">1</div>
+        <div class="step-title" data-i18n="step1_t">Escolha a especialidade</div>
+        <p class="step-desc" data-i18n="step1_d">Diga qual tipo de consulta precisa no nosso chat assistente.</p>
+      </div>
+      <div class="step-item reveal">
+        <div class="step-bubble">2</div>
+        <div class="step-title" data-i18n="step2_t">Selecione data e hora</div>
+        <p class="step-desc" data-i18n="step2_d">Veja os horários disponíveis e escolha o que funciona para você.</p>
+      </div>
+      <div class="step-item reveal">
+        <div class="step-bubble">3</div>
+        <div class="step-title" data-i18n="step3_t">Confirme seus dados</div>
+        <p class="step-desc" data-i18n="step3_d">Nome, telefone e plano de saúde — rápido e simples.</p>
+      </div>
+      <div class="step-item reveal">
+        <div class="step-bubble">4</div>
+        <div class="step-title" data-i18n="step4_t">Pronto, é só vir!</div>
+        <p class="step-desc" data-i18n="step4_d">Você recebe confirmação e lembrete automático da consulta.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section class="section chat-section" id="chat-section">
+    <div class="section-eyebrow reveal" data-i18n="chat_eyebrow">💬 Agendamento online</div>
+    <h2 class="section-title reveal" data-i18n="chat_title"><strong>Agende agora</strong><br />pelo nosso <em>assistente</em></h2>
+    <div class="chat-layout">
+      <div class="reveal">
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.8;font-weight:300;margin-top:12px" data-i18n="chat_section_d">Nosso assistente
+          virtual está disponível 24 horas para agendar sua consulta, tirar dúvidas sobre especialidades e confirmar
+          disponibilidade de médicos.</p>
+        <div class="chat-features">
+          <div class="chat-feat">
+            <div class="chat-feat-icon">⚡</div>
+            <div>
+              <div class="chat-feat-title" data-i18n="chat_feat1_t">Agendamento em minutos</div>
+              <div class="chat-feat-desc" data-i18n="chat_feat1_d">Escolha especialidade, médico, data e horário sem sair de casa.</div>
+            </div>
+          </div>
+          <div class="chat-feat">
+            <div class="chat-feat-icon">🔔</div>
+            <div>
+              <div class="chat-feat-title" data-i18n="chat_feat2_t">Lembrete automático</div>
+              <div class="chat-feat-desc" data-i18n="chat_feat2_d">Você recebe confirmação e lembrete da consulta no dia anterior.</div>
+            </div>
+          </div>
+          <div class="chat-feat">
+            <div class="chat-feat-icon">💳</div>
+            <div>
+              <div class="chat-feat-title" data-i18n="chat_feat3_t">Todos os planos aceitos</div>
+              <div class="chat-feat-desc" data-i18n="chat_feat3_d">Unimed, Bradesco Saúde, SulAmérica, Amil e atendimento particular.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div
+          style="background: white; padding: 32px; border-radius: 20px; border: 1px solid var(--border); text-align: center; box-shadow: 0 12px 32px rgba(43,143,212,0.05);">
+          <div style="font-size: 3rem; margin-bottom: 16px;">💬</div>
+          <h3 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--dark); margin-bottom: 12px;" data-i18n="chat_box_t">
+            Assistente Virtual 24h</h3>
+          <p style="font-size: 0.9rem; color: var(--muted); line-height: 1.6; max-width: 300px; margin: 0 auto 24px;" data-i18n="chat_box_d">
+            Clique no botão abaixo ou no ícone flutuante para iniciar seu agendamento agora mesmo.</p>
+          <button class="btn-primary" onclick="openChat()" data-i18n="chat_box_btn">Iniciar conversa agora</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT WIDGET (FLOATING) -->
+  <div class="chat-widget" id="chatWidget">
+    <div class="chat-head">
+      <button class="chat-close" onclick="closeChat()">×</button>
+      <div class="chat-head-av">🏥</div>
+      <div>
+        <div class="chat-head-name" data-i18n="chat_head_name">Rastro Clínica</div>
+        <div class="chat-head-status" data-i18n="chat_head_status">Assistente disponível</div>
+
+      </div>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="msg bot">
+        Olá! 👋 Bem-vindo à Rastro Clínica!<br /><br />
+        Sou o assistente de agendamento. Posso marcar sua consulta agora mesmo. Como posso te ajudar?
+        <div class="msg-t">agora</div>
+      </div>
+    </div>
+    <div class="chat-opts" id="chatOpts">
+      <button class="copt" onclick="cf('agendar')">📅 Agendar consulta</button>
+      <button class="copt" onclick="cf('especialidades')">🩺 Especialidades</button>
+      <button class="copt" onclick="cf('planos')">💳 Planos aceitos</button>
+      <button class="copt" onclick="cf('horario')">⏰ Horários</button>
+    </div>
+    <div class="chat-input-row">
+      <input class="cinput" id="cInput" data-i18n-placeholder="chat_input_placeholder" placeholder="Digite sua mensagem..."
+        onkeydown="if(event.key==='Enter')cSend()" />
+      <button class="csend" onclick="cSend()">➤</button>
+    </div>
+  </div>
+  </div>
+
+
+  <!-- PLANOS -->
+  <section class="section" id="planos">
+    <div class="section-eyebrow reveal" data-i18n="plan_eyebrow">💳 Planos</div>
+    <h2 class="section-title reveal" data-i18n="plan_title">Cuide-se com o <strong>plano</strong><br />certo para <em>você</em></h2>
+    <div class="planos-grid">
+      <div class="plano-card reveal">
+        <div class="plano-name" data-i18n="plan_ess_t">Essencial</div>
+        <div class="plano-price" data-i18n="plan_ess_p">R$89 <span>/consulta</span></div>
+        <p class="plano-desc" data-i18n="plan_ess_d">Para quem precisa de atendimento pontual com qualidade.</p>
+        <div class="plano-features">
+          <div class="plano-feat">Clínica geral</div>
+          <div class="plano-feat">Agendamento online</div>
+          <div class="plano-feat">Prontuário digital</div>
+          <div class="plano-feat">Receita digital</div>
+        </div>
+        <button class="plano-btn plano-btn-outline" onclick="openChat()" data-i18n="plan_btn_age">Agendar consulta</button>
+      </div>
+      <div class="plano-card featured reveal">
+        <div class="plano-badge">MAIS ESCOLHIDO</div>
+        <div class="plano-name" data-i18n="plan_fam_t">Família</div>
+        <div class="plano-price" data-i18n="plan_fam_p">R$199 <span>/mês</span></div>
+        <p class="plano-desc" data-i18n="plan_fam_d">Cobertura completa para toda a família sem surpresas.</p>
+        <div class="plano-features">
+          <div class="plano-feat">Todas especialidades</div>
+          <div class="plano-feat">Até 4 dependentes</div>
+          <div class="plano-feat">Exames básicos inclusos</div>
+          <div class="plano-feat">Telemedicina 24h</div>
+          <div class="plano-feat">Desconto em exames</div>
+        </div>
+        <button class="plano-btn plano-btn-white" onclick="openChat()" data-i18n="plan_btn_now">Assinar agora</button>
+      </div>
+      <div class="plano-card reveal">
+        <div class="plano-name" data-i18n="plan_pre_t">Premium</div>
+        <div class="plano-price" data-i18n="plan_pre_p">R$349 <span>/mês</span></div>
+        <p class="plano-desc" data-i18n="plan_pre_d">Atendimento prioritário com o máximo de cobertura.</p>
+        <div class="plano-features">
+          <div class="plano-feat">Check-up anual completo</div>
+          <div class="plano-feat">Agenda prioritária</div>
+          <div class="plano-feat">Exames laboratoriais</div>
+          <div class="plano-feat">Nutricionista incluso</div>
+          <div class="plano-feat">Gestor de saúde pessoal</div>
+        </div>
+        <button class="plano-btn plano-btn-outline" onclick="openChat()" data-i18n="plan_btn_more">Saiba mais</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-wrap reveal">
+    <div>
+      <div class="cta-title" data-i18n="cta_title">Sua saúde não pode<br /><strong>esperar</strong></div>
+      <p class="cta-sub" data-i18n="cta_sub">Agende agora e seja atendido ainda esta semana. Consulta online disponível 24h.</p>
+    </div>
+    <div class="cta-btns">
+      <button class="btn-white" onclick="openChat()" data-i18n="cta_btn_age">📅 Agendar agora</button>
+      <a href="tel:+5511900000000" class="btn-ghost-white" data-i18n="cta_btn_call">📞 Ligar agora</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Rastro <span>Clínica</span></div>
+        <p class="footer-tagline" data-i18n="footer_tag">Cuidado médico de excelência para toda a família — com tecnologia e humanidade.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_col1">Clínica</h4>
+        <div class="footer-links">
+          <a href="#">Especialidades</a>
+          <a href="#">Nossa equipe</a>
+          <a href="#">Planos</a>
+          <a href="#">Telemedicina</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_col2">Especialidades</h4>
+        <div class="footer-links">
+          <a href="#">Cardiologia</a>
+          <a href="#">Pediatria</a>
+          <a href="#">Ginecologia</a>
+          <a href="#">Ortopedia</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_col3">Contato</h4>
+        <div class="footer-links">
+          <a href="#">(11) 9000-0000</a>
+          <a href="#">contato@rastroclinica.com.br</a>
+          <a href="#">São Paulo — SP</a>
+          <a href="#">Seg–Sex 07h–20h</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p data-i18n="footer_rights">© 2025 Rastro Clínica — Todos os direitos reservados</p>
+      <p class="made" data-i18n="footer_dev">Desenvolvido por <span>Rastro Studio</span></p>
+    </div>
+  </footer>
+
+  <script>
+    // i18n
+    const translations = {
+      pt: {
+        nav_esp: "Especialidades",
+        nav_med: "Médicos",
+        nav_pla: "Planos",
+        nav_age: "Agendar",
+        hero_badge: "Atendendo hoje",
+        hero_h1: "Cuidado com<br/><strong>excelência</strong> para<br/><em>toda a família</em>",
+        hero_sub: "Clínica médica completa com especialistas em diversas áreas. Agende sua consulta em minutos pelo nosso assistente virtual.",
+        hero_btn_age: "📅 Agendar consulta",
+        hero_btn_esp: "Ver especialidades →",
+        trust_eval: "<strong>4.9/5</strong>2.400+ avaliações",
+        trust_med: "<strong>18 médicos</strong>especializados",
+        trust_min: "<strong>Agendamento</strong>em minutos",
+        appt_card_title: "📅 Agendar consulta",
+        appt_card_avail: "DISPONÍVEL",
+        appt_card_btn: "Confirmar agendamento →",
+        esp_eyebrow: "🩺 Especialidades",
+        esp_title: "Cuidado completo para <strong>cada</strong><br/><em>necessidade</em>",
+        esp_cardio_t: "Cardiologia",
+        esp_cardio_d: "Diagnóstico e tratamento de doenças cardiovasculares com equipamentos de última geração.",
+        esp_cardio_tag: "Consulta + Exames",
+        esp_ped_t: "Pediatria",
+        esp_ped_d: "Cuidado especializado para bebês, crianças e adolescentes em todas as fases do desenvolvimento.",
+        esp_ped_tag: "0 a 18 anos",
+        esp_orto_t: "Ortopedia",
+        esp_orto_d: "Tratamento de lesões, dores musculares, articulações e acompanhamento pós-cirúrgico.",
+        esp_orto_tag: "Avaliação física",
+        esp_gine_t: "Ginecologia",
+        esp_gine_d: "Saúde da mulher em todas as fases — preventivo, pré-natal e acompanhamento especializado.",
+        esp_gine_tag: "Preventivo + Natal",
+        esp_derm_t: "Dermatologia",
+        esp_derm_d: "Diagnóstico e tratamento de condições da pele, cabelo e unhas com tecnologia avançada.",
+        esp_derm_tag: "Estética + Clínica",
+        esp_clin_t: "Clínica Geral",
+        esp_clin_d: "Atendimento primário completo, check-ups anuais e encaminhamentos para especialistas.",
+        esp_clin_tag: "Check-up completo",
+        med_eyebrow: "👨‍⚕️ Nossa equipe",
+        med_title: "Profissionais <strong>dedicados</strong><br/>ao seu <em>bem-estar</em>",
+        med_avail_today: "Disponível hoje",
+        med_avail_tmr: "Disponível amanhã",
+        med_btn: "Agendar",
+        steps_eyebrow: "⚡ Como funciona",
+        steps_title: "Agende em <strong>minutos</strong>,<br/>cuide-se <em>hoje</em>",
+        step1_t: "Escolha a especialidade",
+        step1_d: "Diga qual tipo de consulta precisa no nosso chat assistente.",
+        step2_t: "Selecione data e hora",
+        step2_d: "Veja os horários disponíveis e escolha o que funciona para você.",
+        step3_t: "Confirme seus dados",
+        step3_d: "Nome, telefone e plano de saúde — rápido e simples.",
+        step4_t: "Pronto, é só vir!",
+        step4_d: "Você recebe confirmação e lembrete automático da consulta.",
+        chat_eyebrow: "💬 Agendamento online",
+        chat_title: "<strong>Agende agora</strong><br/>pelo nosso <em>assistente</em>",
+        chat_section_d: "Nosso assistente virtual está disponível 24 horas para agendar sua consulta, tirar dúvidas sobre especialidades e confirmar disponibilidade de médicos.",
+        chat_feat1_t: "Agendamento em minutos",
+        chat_feat1_d: "Escolha especialidade, médico, data e horário sem sair de casa.",
+        chat_feat2_t: "Lembrete automático",
+        chat_feat2_d: "Você recebe confirmação e lembrete da consulta no dia anterior.",
+        chat_feat3_t: "Todos os planos aceitos",
+        chat_feat3_d: "Unimed, Bradesco Saúde, SulAmérica, Amil e atendimento particular.",
+        chat_box_t: "Assistente Virtual 24h",
+        chat_box_d: "Clique no botão abaixo ou no ícone flutuante para iniciar seu agendamento agora mesmo.",
+        chat_box_btn: "Iniciar conversa agora",
+        chat_head_name: "Rastro Clínica",
+        chat_head_status: "Assistente disponível",
+        chat_welcome: "Olá! 👋 Bem-vindo à Rastro Clínica!<br/><br/>Sou o assistente de agendamento. Posso marcar sua consulta agora mesmo. Como posso te ajudar?",
+        chat_opt_age: "📅 Agendar consulta",
+        chat_opt_esp: "🩺 Especialidades",
+        chat_opt_pla: "💳 Planos aceitos",
+        chat_opt_hor: "⏰ Horários",
+        plan_eyebrow: "💳 Planos",
+        plan_title: "Cuide-se com o <strong>plano</strong><br/>certo para <em>você</em>",
+        plan_ess_t: "Essencial",
+        plan_ess_p: "R$89 <span>/consulta</span>",
+        plan_ess_d: "Para quem precisa de atendimento pontual com qualidade.",
+        plan_fam_t: "Família",
+        plan_fam_p: "R$199 <span>/mês</span>",
+        plan_fam_d: "Cobertura completa para toda a família sem surpresas.",
+        plan_pre_t: "Premium",
+        plan_pre_p: "R$349 <span>/mês</span>",
+        plan_pre_d: "Atendimento prioritário com o máximo de cobertura.",
+        plan_btn_age: "Agendar consulta",
+        plan_btn_now: "Assinar agora",
+        plan_btn_more: "Saiba mais",
+        cta_title: "Sua saúde não pode<br/><strong>esperar</strong>",
+        cta_sub: "Agende agora e seja atendido ainda esta semana. Consulta online disponível 24h.",
+        cta_btn_age: "📅 Agendar agora",
+        cta_btn_call: "📞 Ligar agora",
+        footer_tag: "Cuidado médico de excelência para toda a família — com tecnologia e humanidade.",
+        footer_col1: "Clínica",
+        footer_col2: "Especialidades",
+        footer_col3: "Contato",
+        footer_rights: "© 2025 Rastro Clínica — Todos os direitos reservados",
+        footer_dev: "Desenvolvido por <span>Rastro Studio</span>",
+        float_btn: "Agendar consulta",
+        chat_input_placeholder: "Digite sua mensagem...",
+        page_title: "Rastro Clínica — Saúde & Bem-Estar"
+      },
+
+
+      es: {
+        nav_esp: "Especialidades",
+        nav_med: "Médicos",
+        nav_pla: "Planes",
+        nav_age: "Reservar",
+        hero_badge: "Atendiendo hoy",
+        hero_h1: "Cuidado con<br/><strong>excelencia</strong> para<br/><em>toda la familia</em>",
+        hero_sub: "Clínica médica completa con especialistas en diversas áreas. Reserve su cita en minutos a través de nuestro asistente virtual.",
+        hero_btn_age: "📅 Reservar cita",
+        hero_btn_esp: "Ver especialidades →",
+        trust_eval: "<strong>4.9/5</strong>2.400+ valoraciones",
+        trust_med: "<strong>18 médicos</strong>especializados",
+        trust_min: "<strong>Reserva</strong>en minutos",
+        appt_card_title: "📅 Reservar cita",
+        appt_card_avail: "DISPONIBLE",
+        appt_card_btn: "Confirmar reserva →",
+        esp_eyebrow: "🩺 Especialidades",
+        esp_title: "Cuidado completo para <strong>cada</strong><br/><em>necesidad</em>",
+        esp_cardio_t: "Cardiología",
+        esp_cardio_d: "Diagnóstico y tratamiento de enfermedades cardiovasculares con equipos de última generación.",
+        esp_cardio_tag: "Consulta + Exámenes",
+        esp_ped_t: "Pediatría",
+        esp_ped_d: "Cuidado especializado para bebés, niños y adolescentes en todas las fases del desarrollo.",
+        esp_ped_tag: "0 a 18 años",
+        esp_orto_t: "Ortopedia",
+        esp_orto_d: "Tratamiento de lesiones, dolores musculares, articulaciones y seguimiento postoperatorio.",
+        esp_orto_tag: "Evaluación física",
+        esp_gine_t: "Ginecología",
+        esp_gine_d: "Salud de la mujer en todas las fases — preventivo, prenatal y seguimiento especializado.",
+        esp_gine_tag: "Preventivo + Natal",
+        esp_derm_t: "Dermatología",
+        esp_derm_d: "Diagnóstico y tratamiento de afecciones de la piel, cabello y uñas con tecnología avanzada.",
+        esp_derm_tag: "Estética + Clínica",
+        esp_clin_t: "Clínica General",
+        esp_clin_d: "Atención primaria completa, chequeos anuales y derivaciones a especialistas.",
+        esp_clin_tag: "Chequeo completo",
+        med_eyebrow: "👨‍⚕️ Nuestro equipo",
+        med_title: "Profesionales <strong>dedicados</strong><br/>a su <em>bienestar</em>",
+        med_avail_today: "Disponible hoy",
+        med_avail_tmr: "Disponible mañana",
+        med_btn: "Reservar",
+        steps_eyebrow: "⚡ Cómo funciona",
+        steps_title: "Reserve en <strong>minutos</strong>,<br/>cuídese <em>hoy</em>",
+        step1_t: "Elija la especialidad",
+        step1_d: "Diga qué tipo de consulta necesita en nuestro chat asistente.",
+        step2_t: "Seleccione fecha y hora",
+        step2_d: "Vea los horarios disponibles y elija el que mejor le convenga.",
+        step3_t: "Confirme seus datos",
+        step3_d: "Nombre, teléfono y plan de salud — rápido y sencillo.",
+        step4_t: "¡Listo, solo venga!",
+        step4_d: "Recibirá confirmación y recordatorio automático de la cita.",
+        chat_eyebrow: "💬 Reserva online",
+        chat_title: "<strong>Reserve ahora</strong><br/>por nuestro <em>asistente</em>",
+        chat_section_d: "Nuestro asistente virtual está disponible as 24 horas para reservar sua cita, resolver dudas sobre especialidades y confirmar disponibilidad de médicos.",
+        chat_feat1_t: "Reserva en minutos",
+        chat_feat1_d: "Elija especialidad, médico, fecha y hora sin salir de casa.",
+        chat_feat2_t: "Recordatorio automático",
+        chat_feat2_d: "Recibirá confirmación y recordatorio de la cita el día anterior.",
+        chat_feat3_t: "Todos los planes aceptados",
+        chat_feat3_d: "Unimed, Bradesco Saúde, SulAmérica, Amil y atención particular.",
+        chat_box_t: "Asistente Virtual 24h",
+        chat_box_d: "Haga clic en el botón de abajo o en el icono flotante para iniciar su reserva ahora mismo.",
+        chat_box_btn: "Iniciar conversación ahora",
+        chat_head_name: "Rastro Clínica",
+        chat_head_status: "Asistente disponible",
+        chat_welcome: "¡Hola! 👋 ¡Bienvenido a Rastro Clínica!<br/><br/>Soy o asistente de reservas. Puedo programar su cita ahora mismo. ¿Cómo puedo ayudarle?",
+        chat_opt_age: "📅 Reservar cita",
+        chat_opt_esp: "🩺 Especialidades",
+        chat_opt_pla: "💳 Planes aceptados",
+        chat_opt_hor: "⏰ Horarios",
+        plan_eyebrow: "💳 Planes",
+        plan_title: "Cuídese con el <strong>plan</strong><br/>adecuado para <em>usted</em>",
+        plan_ess_t: "Esencial",
+        plan_ess_p: "R$89 <span>/cita</span>",
+        plan_ess_d: "Para quienes necesitan atención puntual con calidad.",
+        plan_fam_t: "Familia",
+        plan_fam_p: "R$199 <span>/mes</span>",
+        plan_fam_d: "Cobertura completa para toda la familia sin sorpresas.",
+        plan_pre_t: "Premium",
+        plan_pre_p: "R$349 <span>/mes</span>",
+        plan_pre_d: "Atención prioritaria con la máxima cobertura.",
+        plan_btn_age: "Reservar cita",
+        plan_btn_now: "Suscribirse ahora",
+        plan_btn_more: "Saber más",
+        cta_title: "Su salud no puede<br/><strong>esperar</strong>",
+        cta_sub: "Reserve ahora e sea atendido esta misma semana. Consulta online disponible 24h.",
+        cta_btn_age: "📅 Reservar ahora",
+        cta_btn_call: "📞 Llamar ahora",
+        footer_tag: "Cuidado médico de excelencia para toda la familia — con tecnología y humanidad.",
+        footer_col1: "Clínica",
+        footer_col2: "Especialidades",
+        footer_col3: "Contacto",
+        footer_rights: "© 2025 Rastro Clínica — Todos los derechos reservados",
+        footer_dev: "Desarrollado por <span>Rastro Studio</span>",
+        float_btn: "Reservar cita",
+        chat_input_placeholder: "Escriba su mensaje...",
+        page_title: "Rastro Clínica — Salud & Bienestar"
+      }
+    };
+
+
+
+    let currentLang = localStorage.getItem('rastro_lang') || 'es';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('rastro_lang', lang);
+
+      // Update active button
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(`btn-${lang}`).classList.add('active');
+
+      // Update text elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      // Update placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[lang][key]) {
+          el.placeholder = translations[lang][key];
+        }
+      });
+
+      // Reset chat flows for language
+      initFlows();
+      
+      // Update initial chat msg if empty
+      const chatBody = document.getElementById('chatBody');
+      if (chatBody.children.length === 1) {
+        chatBody.innerHTML = `<div class="msg bot">${translations[lang].chat_welcome}<div class="msg-t">agora</div></div>`;
+        setOpts([
+          [translations[lang].chat_opt_age, 'agendar'],
+          [translations[lang].chat_opt_esp, 'especialidades'],
+          [translations[lang].chat_opt_pla, 'planos'],
+          [translations[lang].chat_opt_hor, 'horario']
+        ]);
+      }
+    }
+
+    // Chat flows (multilingual)
+    let flows = {};
+
+    function initFlows() {
+      const t = translations[currentLang];
+      const isPT = currentLang === 'pt';
+      
+      flows = {
+        agendar: {
+          msg: isPT ? "Ótimo! Vamos agendar sua consulta. 📅\n\nQual especialidade você precisa?" : "¡Excelente! Vamos a reservar su cita. 📅\n\n¿Qué especialidad necesita?",
+          opts: [[isPT ? '❤️ Cardiologia' : '❤️ Cardiología', 'esp_cardio'], [isPT ? '🧒 Pediatria' : '🧒 Pediatría', 'esp_ped'], [isPT ? '🩺 Clínica Geral' : '🩺 Clínica General', 'esp_geral'], [isPT ? '🌸 Ginecologia' : '🌸 Ginecología', 'esp_gine'], [isPT ? '🩻 Ortopedia' : '🩻 Ortopedia', 'esp_orto']]
+        },
+        especialidades: {
+          msg: isPT ? "Oferecemos as seguintes especialidades:\n\n❤️ Cardiologia\n🧒 Pediatria\n🩺 Clínica Geral\n🌸 Ginecologia\n🩻 Ortopedia\n🧴 Dermatologia\n\nQual delas deseja agendar?" : "Ofrecemos las siguientes especialidades:\n\n❤️ Cardiología\n🧒 Pediatría\n🩺 Clínica General\n🌸 Ginecología\n🩻 Ortopedia\n🧴 Dermatología\n\n¿Cuál desea reservar?",
+          opts: [[t.chat_opt_age, 'agendar'], [t.chat_opt_pla, 'planos']]
+        },
+        planos: {
+          msg: isPT ? "Aceitamos os principais planos de saúde: 💳\n\nUnimed, Bradesco Saúde, SulAmérica, Amil, Porto Seguro e Hapvida.\n\nTambém atendemos particular. A consulta avulsa começa em R$89." : "Aceptamos los principales planes de salud: 💳\n\nUnimed, Bradesco Saúde, SulAmérica, Amil, Porto Seguro y Hapvida.\n\nTambién atendemos particular. La consulta comienza en R$89.",
+          opts: [[t.chat_opt_age, 'agendar'], [t.chat_opt_hor, 'horario']]
+        },
+        horario: {
+          msg: isPT ? "Nossos horários de atendimento: ⏰\n\n📅 Segunda a Sexta: 07h – 20h\n📅 Sábado: 08h – 14h\n\nAgendamentos online disponíveis 24h pelo assistente." : "Nuestros horarios de atención: ⏰\n\n📅 Lunes a Viernes: 07h – 20h\n📅 Sábado: 08h – 14h\n\nReservas online disponibles 24h por el asistente.",
+          opts: [[t.chat_opt_age, 'agendar']]
+        },
+        esp_cardio: {
+          msg: isPT ? "Cardiologia disponível com o Dr. Paulo Rastro. ❤️\n\nHorários disponíveis esta semana:\n• Terça 10h, 14h, 16h\n• Quinta 09h, 11h, 15h\n\nQual horário prefere?" : "Cardiología disponible con el Dr. Paulo Rastro. ❤️\n\nHorarios disponibles esta semana:\n• Martes 10h, 14h, 16h\n• Jueves 09h, 11h, 15h\n\n¿Qué horario prefiere?",
+          opts: [[isPT ? 'Terça 10h' : 'Martes 10h', 'confirm'], [isPT ? 'Terça 14h' : 'Martes 14h', 'confirm'], [isPT ? 'Quinta 09h' : 'Jueves 09h', 'confirm'], [isPT ? 'Quinta 11h' : 'Jueves 11h', 'confirm']]
+        },
+        esp_ped: {
+          msg: isPT ? "Pediatria com a Dra. Ana Rastro. 🧒\n\nHorários disponíveis:\n• Segunda 09h, 11h, 14h\n• Quarta 10h, 15h, 17h\n\nQual horário prefere?" : "Pediatría con la Dra. Ana Rastro. 🧒\n\nHorarios disponibles:\n• Lunes 09h, 11h, 14h\n• Miércoles 10h, 15h, 17h\n\n¿Qué horario prefiere?",
+          opts: [[isPT ? 'Segunda 09h' : 'Lunes 09h', 'confirm'], [isPT ? 'Segunda 14h' : 'Lunes 14h', 'confirm'], [isPT ? 'Quarta 10h' : 'Miércoles 10h', 'confirm'], [isPT ? 'Quarta 15h' : 'Miércoles 15h', 'confirm']]
+        },
+        esp_geral: {
+          msg: isPT ? "Clínica Geral com o Dr. Marcos Rastro. 🩺\n\nHorários disponíveis hoje e amanhã:\n• Hoje 15h, 17h\n• Amanhã 09h, 11h, 14h\n\nQual prefere?" : "Clínica General con el Dr. Marcos Rastro. 🩺\n\nHorarios disponibles hoy y mañana:\n• Hoy 15h, 17h\n• Mañana 09h, 11h, 14h\n\n¿Cuál prefiere?",
+          opts: [[isPT ? 'Hoje 15h' : 'Hoy 15h', 'confirm'], [isPT ? 'Hoje 17h' : 'Hoy 17h', 'confirm'], [isPT ? 'Amanhã 09h' : 'Mañana 09h', 'confirm'], [isPT ? 'Amanhã 14h' : 'Mañana 14h', 'confirm']]
+        },
+        esp_gine: {
+          msg: isPT ? "Ginecologia disponível com a Dra. Carla Rastro. 🌸\n\nHorários disponíveis:\n• Terça 09h, 11h\n• Sexta 10h, 14h, 16h\n\nQual horário prefere?" : "Ginecología disponible con la Dra. Carla Rastro. 🌸\n\nHorarios disponibles:\n• Martes 09h, 11h\n• Viernes 10h, 14h, 16h\n\n¿Qué horario prefiere?",
+          opts: [[isPT ? 'Terça 09h' : 'Martes 09h', 'confirm'], [isPT ? 'Terça 11h' : 'Martes 11h', 'confirm'], [isPT ? 'Sexta 10h' : 'Viernes 10h', 'confirm'], [isPT ? 'Sexta 14h' : 'Viernes 14h', 'confirm']]
+        },
+        esp_orto: {
+          msg: isPT ? "Ortopedia com o Dr. Roberto Rastro. 🩻\n\nHorários disponíveis:\n• Quarta 09h, 11h, 14h\n• Sexta 09h, 16h\n\nQual horário prefere?" : "Ortopedia con el Dr. Roberto Rastro. 🩻\n\nHorarios disponibles:\n• Miércoles 09h, 11h, 14h\n• Viernes 09h, 16h\n\n¿Qué horario prefiere?",
+          opts: [[isPT ? 'Quarta 09h' : 'Miércoles 09h', 'confirm'], [isPT ? 'Quarta 14h' : 'Miércoles 14h', 'confirm'], [isPT ? 'Sexta 09h' : 'Viernes 09h', 'confirm'], [isPT ? 'Sexta 16h' : 'Viernes 16h', 'confirm']]
+        },
+        confirm: {
+          msg: isPT ? "Perfeito! Quase lá. 🎉\n\nPor favor me informe:\n• Seu nome completo\n• Telefone para confirmação" : "¡Perfecto! Casi terminamos. 🎉\n\nPor favor infórmeme:\n• Su nombre completo\n• Teléfono para confirmación",
+          opts: []
+        }
+      };
+    }
+
+    // Chat Toggle Logic
+    const chatWidget = document.getElementById('chatWidget');
+    const chatTrigger = document.getElementById('chat-trigger');
+
+    function toggleChat() {
+      chatWidget.classList.toggle('active');
+    }
+
+    function openChat() {
+      chatWidget.classList.add('active');
+      setTimeout(() => document.getElementById('cInput').focus(), 400);
+    }
+
+    function closeChat() {
+      chatWidget.classList.remove('active');
+    }
+
+    // Nav scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Reveal
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Calendar interaction
+    document.querySelectorAll('.cal-day:not(.empty)').forEach(d => {
+      d.addEventListener('click', () => {
+        document.querySelectorAll('.cal-day').forEach(x => x.classList.remove('selected'));
+        d.classList.add('selected');
+      });
+    });
+    document.querySelectorAll('.slot:not(.taken)').forEach(s => {
+      s.addEventListener('click', () => {
+        document.querySelectorAll('.slot').forEach(x => x.classList.remove('selected'));
+        s.classList.add('selected');
+      });
+    });
+
+    let awaitingData = false;
+
+    function addBot(text) {
+      const el = document.getElementById('chatBody');
+      const d = document.createElement('div');
+      d.className = 'msg bot';
+      d.innerHTML = text.replace(/\n/g, '<br/>') + `<div class="msg-t">${currentLang === 'pt' ? 'agora' : 'ahora'}</div>`;
+      el.appendChild(d); el.scrollTop = el.scrollHeight;
+    }
+
+    function addUser(text) {
+      const el = document.getElementById('chatBody');
+      const d = document.createElement('div');
+      d.className = 'msg user';
+      d.innerHTML = text + `<div class="msg-t">${currentLang === 'pt' ? 'agora' : 'ahora'}</div>`;
+      el.appendChild(d); el.scrollTop = el.scrollHeight;
+    }
+
+    function setOpts(opts) {
+      const el = document.getElementById('chatOpts');
+      el.innerHTML = opts.map(o => `<button class="copt" onclick="cf('${o[1]}')">${o[0]}</button>`).join('');
+    }
+
+    function cf(key) {
+      const f = flows[key];
+      if (!f) return;
+      addBot(f.msg);
+      setOpts(f.opts || []);
+      if (key === 'confirm') awaitingData = true;
+    }
+
+    function cSend() {
+      const input = document.getElementById('cInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      addUser(text);
+      setTimeout(() => {
+        if (awaitingData) {
+          const name = text.split(' ')[0];
+          const isPT = currentLang === 'pt';
+          const msg = isPT ? `✅ Consulta agendada com sucesso, ${name}!\n\nVocê receberá uma mensagem de confirmação no número informado.\n\nNos vemos na Rastro Clínica! 🏥` : `✅ ¡Cita reservada con éxito, ${name}!\n\nRecibirá un mensaje de confirmación al número informado.\n\n¡Nos vemos en Rastro Clínica! 🏥`;
+          addBot(msg);
+          setOpts([]);
+          awaitingData = false;
+        } else {
+          const isPT = currentLang === 'pt';
+          const t = translations[currentLang];
+          addBot(isPT ? "Entendido! 😊 Para agendar sua consulta é só escolher uma das opções abaixo:" : "¡Entendido! 😊 Para reservar su cita, elija una de las siguientes opciones:");
+          setOpts([
+            [t.chat_opt_age, 'agendar'],
+            [t.chat_opt_esp, 'especialidades'],
+            [t.chat_opt_pla, 'planos'],
+            [t.chat_opt_hor, 'horario']
+          ]);
+        }
+      }, 600);
+    }
+
+    // Init
+    initFlows();
+    setLanguage(currentLang);
+  </script>
+</body>
+
+</html>
